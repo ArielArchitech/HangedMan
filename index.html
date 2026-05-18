@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hangman</title>
+    <!--<> ICON -->
+    <link rel="icon" href="./images/faviconH.ico">
+    <!--<> GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!--<> STYLE -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!--<> HEADER -->
+    <header class="gameHeader">
+        <h1>Hangman</h1>
+        <p class="tagline">Guess the word · Save the soul</p>
+    </header>
+
+    <!--<> MAIN -->
+    <main class="gameContainer" id="gameContainer">
+
+        <!--<> GALLOWS -->
+        <section class="panel gallowsPanel" aria-label="Gallows illustration">
+            <div class="panelTitle">The Gallows</div>
+
+            <svg class="gallowsSvg" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg" stroke="#3b2f1e"
+                stroke-linecap="round" stroke-linejoin="round" fill="none">
+
+                <!--! Static Structure -->
+                <line x1="20" y1="250" x2="200" y2="250" stroke-width="4" />
+                <line x1="60" y1="250" x2="60" y2="20" stroke-width="4" />
+                <line x1="60" y1="20" x2="140" y2="20" stroke-width="4" />
+                <line x1="140" y1="20" x2="140" y2="50" stroke-width="3" />
+
+                <!--! Brace -->
+                <line x1="60" y1="50" x2="90" y2="20" stroke-width="2" stroke-dasharray="4 2" opacity=".4" />
+
+                <!--! Hangman Parts (revealed progressively by game.js) -->
+                <circle class="hangmanPart hidden" id="hHead" cx="140" cy="70" r="20" stroke-width="3" />
+                <line class="hangmanPart hidden" id="hBody" x1="140" y1="90" x2="140" y2="165" stroke-width="3" />
+                <line class="hangmanPart hidden" id="hArmL" x1="140" y1="110" x2="110" y2="140" stroke-width="3" />
+                <line class="hangmanPart hidden" id="hArmR" x1="140" y1="110" x2="170" y2="140" stroke-width="3" />
+                <line class="hangmanPart hidden" id="hLegL" x1="140" y1="165" x2="110" y2="210" stroke-width="3" />
+                <line class="hangmanPart hidden" id="hLegR" x1="140" y1="165" x2="170" y2="210" stroke-width="3" />
+            </svg>
+
+            <!--! Error Counter -->
+            <div class="statsRow" style="margin-top:.4rem;">
+                <div class="statItem">Errors: <strong id="errCount">0</strong> / <strong>6</strong></div>
+            </div>
+        </section>
+
+        <!--<> WORD DISPLAY -->
+        <section class="panel wordPanel" aria-label="Word to guess">
+            <div class="panelTitle">The Word</div>
+            <div class="wordDisplay" id="wordDisplay" aria-live="polite">
+                <!--! Letter slots injected by game.js -->
+            </div>
+            <p class="hintStrip" id="hintStrip" style="margin-top:.6rem;">&nbsp;</p>
+        </section>
+
+        <!--<> KEYBOARD -->
+        <section class="panel keyboardPanel" aria-label="Letter keyboard">
+            <div class="panelTitle">Your Guesses</div>
+            <div class="keyboard" id="keyboard" role="group" aria-label="Alphabet buttons">
+                <!--! Key buttons injected by game.js -->
+            </div>
+        </section>
+
+        <!--<> CONTROLS -->
+        <div class="infoPanel">
+            <p class="statusMsg idle" id="statusMsg">Loading a new word…</p>
+            <div class="statsRow">
+                <div class="statItem">Wins: <strong id="winsCount">0</strong></div>
+                <div class="statItem">Losses: <strong id="lossesCount">0</strong></div>
+            </div>
+            <button class="newGameBtn" id="newGameBtn" disabled>New Game</button>
+            <p class="errorMsg" id="errorMsg" style="display:none;"></p>
+        </div>
+
+    </main>
+
+    <!--<> WIN / LOSE MODAL -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+        <div class="overlayCard">
+            <div class="overlayEmoji" id="overlayEmoji">🎉</div>
+            <div class="overlayTitle" id="overlayTitle">You Won!</div>
+            <p class="overlayWord" id="overlayWord">
+                The word was <strong id="overlayWordText"></strong>
+            </p>
+            <button class="newGameBtn" id="overlayNewGameBtn">Play Again</button>
+        </div>
+    </div>
+
+    <!--<> SCRIPT -->
+    <script src="game.js"></script>
+
+</body>
+
+</html>
