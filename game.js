@@ -1,12 +1,23 @@
-
-
 //<> ═══════════════════════════════════════════════════
 //! CONSTANTS VARIABLES
 //<> ═══════════════════════════════════════════════════
-const WORD_API = 'https://random-word-api.herokuapp.com/word';
+//const WORD_API = 'https://random-word-api.vercel.app/api?words=1';
+const WORD_API = 'https://random-word-api.herokuapp.com/word?number=1';
 const MAX_ERRORS = 6;
 const PARTS = ['hHead', 'hBody', 'hArmL', 'hArmR', 'hLegL', 'hLegR'];
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
+
+//<> ═══════════════════════════════════════════════════
+//! FALLBACK WORD LIST (used if API is unreachable)
+//<> ═══════════════════════════════════════════════════
+const FALLBACK_WORDS = [
+    'javascript', 'hangman', 'keyboard', 'gallows', 'mystery',
+    'alphabet', 'browser', 'network', 'vintage', 'portfolio',
+    'developer', 'function', 'variable', 'interface', 'responsive',
+    'animation', 'component', 'frontend', 'creative', 'challenge',
+    'elephant', 'umbrella', 'porcupine', 'xylophone', 'labyrinth',
+    'spaghetti', 'abstract', 'bulldozer', 'cathedral', 'duplicate'
+];
 
 //<> ═══════════════════════════════════════════════════
 //! STATE
@@ -59,16 +70,23 @@ function buildKeyboard() {
 //<> ═══════════════════════════════════════════════════
 async function fetchWord() {
     setStatus('loading');
+
     try {
-        const resp = await fetch(WORD_API);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
+        const resp = await fetch(WORD_API, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
         if (!resp.ok) throw new Error(`API error ${resp.status}`);
         const data = await resp.json();
-        const word = data[0].toLowerCase().replace(/[^a-z]/g, '');
-        if (!word) throw new Error('Empty word received');
+
+        // herokuapp returns ["word"], vercel returns ["word"] too — same shape ✓
+        const word = Array.isArray(data) ? data[0].toLowerCase().replace(/[^a-z]/g, '') : '';
+        if (!word) throw new Error('Empty word');
         return word;
     } catch (err) {
-        showError('Could not fetch a word. Check your connection and try again.');
-        throw err;
+        console.warn('Word API failed, using fallback:', err.message);
+        return FALLBACK_WORDS[Math.floor(Math.random() * FALLBACK_WORDS.length)];
     }
 }
 
