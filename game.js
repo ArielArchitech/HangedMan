@@ -70,24 +70,7 @@ function buildKeyboard() {
 //<> ═══════════════════════════════════════════════════
 async function fetchWord() {
     setStatus('loading');
-
-    try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
-        const resp = await fetch(WORD_API, { signal: controller.signal });
-        clearTimeout(timeoutId);
-
-        if (!resp.ok) throw new Error(`API error ${resp.status}`);
-        const data = await resp.json();
-
-        // herokuapp returns ["word"], vercel returns ["word"] too — same shape ✓
-        const word = Array.isArray(data) ? data[0].toLowerCase().replace(/[^a-z]/g, '') : '';
-        if (!word) throw new Error('Empty word');
-        return word;
-    } catch (err) {
-        console.warn('Word API failed, using fallback:', err.message);
-        return FALLBACK_WORDS[Math.floor(Math.random() * FALLBACK_WORDS.length)];
-    }
+    return FALLBACK_WORDS[Math.floor(Math.random() * FALLBACK_WORDS.length)];
 }
 
 //<> ═══════════════════════════════════════════════════
